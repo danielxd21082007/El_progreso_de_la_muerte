@@ -147,6 +147,10 @@ h6 {
     backdrop-filter: blur(8px);
 }
 
+.contacto {
+    font-family: "Inter", "Roboto", Arial, sans-serif;
+}
+
 .main__list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
