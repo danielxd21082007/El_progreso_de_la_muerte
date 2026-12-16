@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema | El Progreso de la Muerte</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <a class="header_tittle" href="index.html">El Progreso de la Muerte</a>
+        <nav class="header_nav nav" aria-label="Navegación principal">
+            <a class="nav__link" href="index.html">Todos los temas</a>
+        </nav>
+    </header>
+    <main class="main">
+        <h1 class="main__title" id="topic-title">Tema</h1>
+        <div id="topic-content"></div>
+        <a class="topic__back" href="index.html">← Volver a todos los temas</a>
+    </main>
+    <script>
+        const topicContents = {
+            "Una vida llena de muerte": ["Aquí hablo de una manera un poco muy detallada como fue mi vida hasta antes de escribir este libro."],
+            "La vida, la música, el amor y la luna": ["Aquí hice una mezcla muy fillosófica de estos tres temas, que en mi punto de vista si son muy idénticos."],
+            "Los videojuegos y el humor negro": ["Los videojuegos y el humor negro están muy unidos y relacionados en mi opinión, y aquí lo verán."],
+            "La belleza del caos": ["Después de mucho caos siempre viene una gran belleza"],
+            "Los opuestos necesarios": ["Aquí hablo de cómo los opuestos se necesitan el uno al otro, con un poco de referencias de por medio."],
+            "Aprovecha para reír": ["Muchas veces solo vemos las cosas malas, pero no nos permitimos ver que muchas de esas veces podemos reírnos de esas cosas, porque sí las veríamos en los ojos de alguien más puede ser divertido."],
+            "La locura en la realidad": ["Muchos genios fueron considerados locos en algún momento, aunque actualmente los consideramos como los más cercanos a ver la realidad del mundo."],
+            "El tiempo lo dirá": ["Nada está escrito y no sabemos lo que ocurrirá y solo lo sabremos con el tiempo."],
+            "La creación de un monstruo": ["Con el propio hecho de nuestras acciones, podemos llegar a dañar a las personas, y luego esas personas pueden llegar a convertirse en monstruos."],
+            "La máquina del tiempo": ["Los recuerdos que más atesoramos o aquellos a los que siempre volvemos a recordar, son como una máquina del tiempo ya que nos permiten sentirnos como si volvieramos a estar en ese momento de nuestras vidas."],
+            "La utilidad de lo inútil": ["Muchas de las cosas que la humanidad puede considerar inútil en realidad pueden llegar a tener una utilidad mucho más grande de lo que podríamos imaginar."],
+            "Una vieja herida reabierta que trata de volverse a cerrar": ["Una persona de mi pasado que llego a hacerme mucho daño volvió a aparecer y reabrió una herrida que estaba mejor cerrada, pero bueno, al menos puedo decir que reaccioné mejor de lo que esperaba."],
+            "La misma piedra del mismo camino": ["Existen muchas situaciones que nos hacen volver a caer en el agujero que nosotros mismos buscamos salir, y tropezamos con esa misma piedra otra vez."],
+            "Muchas vidas en solo una": ["En nuestra vida vivimos muchas vidas al leer, jugar, ver películas, etc, siempre estamos aprendiendo de vidas que no son nuestras, pero todos las vivímos diferente."],
+            "Una trágica comedia": ["la vida es como una trágica comedia, hay momentos de tristeza, dolor, de llorar y todo, pero también hay momentos de alegría, belleza, etc que nos hacen olvidar lo malo casi inmediatamente."],
+            "Los éxitos y fracasos": ["En mi opinión, los exitos y los fracasos solo nos ayudan a aprender, a aprender como seguir haciendo algo bien o a corregir aquello que está mal para hacerlo bien en el futuro, pero siempre nos enseñan."],
+            "No eres quien yo creí": ["Otra persona de mi vida, me mostró su verdadera cara y me hizo darme cuenta de que lo que yo creía de ella no era real."],
+            "Una mentira muy honesta": ["Posiblemente la mentira más grande y no siempre honesta que he dicho es el clásico 'estoy bien' cuando muchas veces no lo estaba, pero lo digo para que nadie pregunte, porque luego no sé que contestar cuando me preguntan. "],
+            "Somos héroes villanos o víctimas": ["No somos ninguna de las dos, somos simplemente personas, los protagonistas de nuestra propia historia aunque muchas veces no lo vemos así."],
+            "Tú también importas": ["No porque alguien esté sufriendo más que tú significa que tu sufrimiento no importa, también es importante buscar tu sanación y no solo la de los demás."],
+            "No somos diferentes, somos complementarios": ["La humanidad siempre busca la manera de sentirse superior a los demás, pero nada importante demuestra que alguien sea mejor que nosotros, solamente hace cosas diferentes a las que nosotros hacemos, aunque eso nos hace ver que nos complementamos de maneras que no solemos ver al inicio."],
+            "El precio de vivir": ["El precio de vivir es dar nuestra propia vida en algo que no queramos."],
+            "Somos ciegos ante el mundo": ["El mundo está lleno de una belleza tan grande que no nos la permitimos ver, incluso tenemos lujos que otras personas no tienen, pero lo tomamos como algo muy común que no nos damos cuenta del lujo que tenemos."]
+        };
+
+        const requestedTopic = new URLSearchParams(window.location.search).get("tema");
+        const title = requestedTopic && Object.prototype.hasOwnProperty.call(topicContents, requestedTopic)
+            ? requestedTopic
+            : "Tema no encontrado";
+        const paragraphs = topicContents[title] || ["No se encontró el contenido de este tema."];
+
+        document.getElementById("topic-title").textContent = title;
+        document.title = `${title} | El Progreso de la Muerte`;
+        paragraphs.forEach((text) => {
+            const paragraph = document.createElement("p");
+            paragraph.className = "main__text";
+            paragraph.textContent = text;
+            document.getElementById("topic-content").appendChild(paragraph);
+        });
+    </script>
+</body>
+</html>
